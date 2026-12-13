@@ -90,7 +90,7 @@ PREREQ = f"""
 </div>
 
 <h2>2. 確認你的裝置名稱</h2>
-<p>檔案名就是你的裝置名，例如 <code>Nick-Xiaomi-13-Pro</code>。
+<p>檔案名就是你的裝置名，例如 <code>My-Phone</code>。
 <b>IPsec 的設定會用到它</b>，而且必須完全一致（大小寫、連字號都要一樣）。</p>
 
 <h3>想核對自己的裝置名？</h3>
@@ -306,8 +306,8 @@ openvpn.net/community-downloads</a> 下載 <b>Windows 64-bit</b> 安裝檔。
 
 <div class="warn">
 <b>副檔名陷阱</b>
-Windows 預設隱藏已知副檔名，你可能會看到 <code>Nick-Desktop.ovpn</code>
-其實檔名是 <code>Nick-Desktop.ovpn.txt</code>。
+Windows 預設隱藏已知副檔名，你可能會看到 <code>My-PC.ovpn</code>
+其實檔名是 <code>My-PC.ovpn.txt</code>。
 在檔案總管「檢視」勾選<b>副檔名</b>再確認一次。
 </div>
 
@@ -339,9 +339,9 @@ IPSEC_COMMON = """
 <div class="warn">
 <b>最常見的失敗原因</b>
 「本機識別碼」與憑證 CN 不一致。伺服器只接受與憑證主體相符的識別碼。
-如果你拿到 <code>Nick-Xiaomi-13-Pro.p12</code>，識別碼就必須是
-<code>Nick-Xiaomi-13-Pro</code>，不能寫成 <code>nick-xiaomi-13-pro</code>
-或 <code>Nick Xiaomi 13 Pro</code>。
+如果你拿到 <code>My-Phone.p12</code>，識別碼就必須是
+<code>My-Phone</code>，不能寫成 <code>my-phone</code>
+或 <code>My Phone</code>。
 </div>
 
 <div class="note">
@@ -374,7 +374,7 @@ USB 複製到 <code>Download</code>，或用電郵寄給自己再下載到「檔
 <li>名稱：<code>HK3707</code></li>
 <li>類型：<b>IKEv2/IPSec RSA</b></li>
 <li>伺服器位址：<code>nicklam.duckdns.org</code></li>
-<li>IPSec 識別碼：<b>你的裝置名</b>（例：<code>Nick-Xiaomi-13-Pro</code>）</li>
+<li>IPSec 識別碼：<b>你的裝置名</b>（例：<code>My-Phone</code>）</li>
 <li>使用者憑證：選剛剛安裝的那一個</li>
 <li>CA 憑證 / 帳號密碼：<b>留空</b>（憑證認證已足夠）</li>
 </ul>
@@ -439,7 +439,7 @@ IPSEC_IOS = f"""
 <li>描述：<code>HK3707</code></li>
 <li>伺服器：<code>nicklam.duckdns.org</code></li>
 <li>遠端識別碼：<code>nicklam.duckdns.org</code></li>
-<li>本機識別碼：<b>你的裝置名</b>（例：<code>Nick-Xiaomi-13-Pro</code>）</li>
+<li>本機識別碼：<b>你的裝置名</b>（例：<code>My-Phone</code>）</li>
 <li>認證 → <b>憑證</b> → 選剛剛安裝的那一張</li>
 <li>「使用者認證」不需要填帳號密碼</li>
 </ul>
@@ -820,7 +820,7 @@ IPsec 與 OpenVPN 都需要有效憑證。若你換過手機或曾要求撤銷�
 </ol>
 
 <h2>換了手機 / 重裝系統</h2>
-<p>裝置名要沿用原本的（例如 <code>Nick-Xiaomi-13-Pro</code>），
+<p>裝置名要沿用原本的（例如 <code>My-Phone</code>），
 或請管理員用新名字簽發。IPsec 的憑證 CN 必須與你在手機上填的
 「本機識別碼」一致。</p>
 
@@ -834,7 +834,7 @@ IPsec 與 OpenVPN 都需要有效憑證。若你換過手機或曾要求撤銷�
 """
 
 PAGES = {
-    "index.html": ("首頁", "Nick VPN 設定指南 —— OpenVPN / IPsec / WireGuard 在 Android、iOS、Windows 的完整設定教學", INDEX),
+    "index.html": ("首頁", "VPN 設定指南 —— OpenVPN / IPsec / WireGuard 在 Android、iOS、Windows 的完整設定教學", INDEX),
     "prereq.html": ("事前準備", "取得設定檔、確認裝置名、傳檔案到裝置", PREREQ),
     "openvpn/android.html": ("OpenVPN · Android", "OpenVPN Connect 匯入 .ovpn，Android 逐步教學", OVPN_ANDROID),
     "openvpn/ios.html": ("OpenVPN · iOS", "OpenVPN Connect 匯入 .ovpn，iPhone / iPad 逐步教學", OVPN_IOS),

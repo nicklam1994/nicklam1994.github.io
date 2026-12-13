@@ -16,7 +16,7 @@ import markdown
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SITE = {
-    "name": "Nick VPN 設定指南",
+    "name": "VPN 設定指南",
     "tag": "HK3707",
     "host": "nicklam.duckdns.org",
     # 各協議參數（改這裡，全站同步）
@@ -281,6 +281,32 @@ def main():
     # 沒有 Jekyll，避免 GitHub Pages 走 jekyll build
     if public:
         open(os.path.join(outdir, ".nojekyll"), "w").close()
+
+    if public:
+        LEAK = [
+            (r"\bNick\b", "人名 Nick"),
+            (r"\bGary\b", "人名 Gary"),
+            (r"\bGavin\b", "人名 Gavin"),
+            (r"\bJovie\b", "人名 Jovie"),
+            (r"\bSimon\b", "人名 Simon"),
+            (r"duckdns", "DDNS 域名"),
+            (r"HK3707", "節點名"),
+            (r"192\.168\.\d+", "內網 IP"),
+            (r"10\.(?:10|20|21|30)\.", "隧道網段"),
+            (r"(?:Xiaomi|iPhone)\s?\d+", "手機型號"),
+            (r"[- ][Pp]ro(?:\s?Max)?\b", "裝置型號後綴"),
+        ]
+        blob = "".join(
+            open(os.path.join(outdir, pth), encoding="utf-8").read() for pth in written
+        )
+        hits = [(label, len(re.findall(rx, blob))) for rx, label in LEAK]
+        hits = [h for h in hits if h[1]]
+        if hits:
+            print("\n  🔴 公開版仍有殘留：")
+            for label, n in hits:
+                print(f"     {label:<12} {n} 處")
+            raise SystemExit(1)
+        print("  公開版洩漏自檢：乾淨（人名 / 域名 / 節點名 / 內網 IP / 型號 全 0）")
 
     print(f"[{variant}] 生成 {len(written)} 頁 → {outdir}")
     for p in written:
