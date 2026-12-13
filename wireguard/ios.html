@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WireGuard · iOS · Nick VPN 設定指南</title>
+<meta name="description" content="WireGuard 官方 App 匯入 .conf">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="brand" href="../index.html"><span class="dot"></span>
+    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+  <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html">OpenVPN · Android</a><a href="../openvpn/ios.html">OpenVPN · iOS</a><a href="../openvpn/windows.html">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html">IPsec · iOS</a><a href="../ipsec/windows.html">IPsec · Windows</a><a href="../wireguard/android.html">WireGuard · Android</a><a href="../wireguard/ios.html" class="on">WireGuard · iOS</a><a href="../wireguard/windows.html">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
+</div></header>
+<main>
+<div class="crumb"><a href="../index.html">首頁</a> / <a href="../index.html">WireGuard</a> / iOS</div>
+<h1>WireGuard · iPhone / iPad</h1>
+<p class="lead">官方 App，AirDrop 或「檔案」App 匯入 <code>.conf</code>。</p>
+
+<div class="note">
+<b>你需要的檔案</b>
+<code>&lt;裝置名&gt;.conf</code> —— 單一檔案，內含你的私鑰與伺服器公鑰。
+這個檔案等同密碼，不要外流。
+</div>
+
+<h2>連線參數（供核對）</h2>
+<table>
+<tr><th>項目</th><th>值</th></tr>
+<tr><td>端點</td><td><code>nicklam.duckdns.org:51820</code>（UDP）</td></tr>
+<tr><td>隧道 IP</td><td><code>10.10.0.x</code></td></tr>
+<tr><td>DNS</td><td><code>192.168.167.3</code></td></tr>
+<tr><td>路由</td><td><code>0.0.0.0/0</code>（全部流量走 VPN）</td></tr>
+<tr><td>加密</td><td>ChaCha20-Poly1305 · Curve25519</td></tr>
+</table>
+
+<h2>步驟</h2>
+<ol class="steps">
+<li><b>安裝 WireGuard</b>
+App Store 搜尋 <b>WireGuard</b>，發佈者 <b>WireGuard Development Team</b>。</li>
+
+<li><b>把 .conf 傳到 iPhone</b>
+AirDrop 最方便；或存到「檔案」App。</li>
+
+<li><b>匯入通道</b>
+打開 WireGuard → 右上 <b>＋</b> → <b>從檔案或壓縮檔建立通道</b> →
+在「檔案」瀏覽器選 <code>&lt;裝置名&gt;.conf</code>。</li>
+
+<li><b>命名並儲存</b>
+可改成 <code>HK3707</code> → <b>儲存</b>。</li>
+
+<li><b>連線</b>
+把通道開關打開 → 系統彈「WireGuard 想加入 VPN 配置」→ <b>允許</b> →
+Face ID / Touch ID 確認。</li>
+
+<li><b>確認已連上</b>
+狀態列出現 <b>VPN</b>，通道旁顯示<b>最後握手</b>時間。</li>
+</ol>
+
+<h2>驗證</h2>
+<p>Safari 查 <code>what is my ip</code>，應顯示屋企 IP。</p>
+
+<h2>連不上怎麼辦</h2>
+<table>
+<tr><th>現象</th><th>處理</th></tr>
+<tr><td>揀不到 .conf 檔</td><td>檔案要存在「檔案」App 內（iCloud 或我的 iPhone）</td></tr>
+<tr><td>最後握手一直是「從未」</td><td>UDP 51820 不通 → 改用 OpenVPN TCP 8443</td></tr>
+<tr><td>切換 Wi-Fi / 4G 後失效</td><td>關掉再開通道開關，強制重新握手</td></tr>
+</table>
+
+<div class="note">
+<b>「按需連線」（On Demand）</b>
+在通道設定內可以開啟，讓手機在指定網絡下自動連線，適合長期使用。
+不要在公共 Wi-Fi 上設定「所有網絡自動連線」，否則可能連到不該連的網絡。
+</div>
+
+<p><a href="android.html">Android 版本 →</a> · <a href="windows.html">Windows 版本 →</a></p>
+</main>
+<footer>
+  Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02
+</footer>
+</body>
+</html>

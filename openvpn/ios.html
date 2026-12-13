@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenVPN · iOS · Nick VPN 設定指南</title>
+<meta name="description" content="OpenVPN Connect 匯入 .ovpn，iPhone / iPad 逐步教學">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="brand" href="../index.html"><span class="dot"></span>
+    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+  <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html">OpenVPN · Android</a><a href="../openvpn/ios.html" class="on">OpenVPN · iOS</a><a href="../openvpn/windows.html">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html">IPsec · iOS</a><a href="../ipsec/windows.html">IPsec · Windows</a><a href="../wireguard/android.html">WireGuard · Android</a><a href="../wireguard/ios.html">WireGuard · iOS</a><a href="../wireguard/windows.html">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
+</div></header>
+<main>
+<div class="crumb"><a href="../index.html">首頁</a> / <a href="../index.html">OpenVPN</a> / iOS</div>
+<h1>OpenVPN · iPhone / iPad</h1>
+<p class="lead">用官方 App 匯入 <code>.ovpn</code>，AirDrop 是最快的方式。</p>
+
+<div class="note">
+<b>你需要的檔案</b>
+<code>&lt;裝置名&gt;.ovpn</code> —— 單一檔案，憑證已內嵌，不需要額外的
+<code>.crt</code> / <code>.key</code>。
+管理員可能同時給你 <code>-udp.ovpn</code> 與 <code>-tcp.ovpn</code>，
+預設那份已經包含兩個備援伺服器（先試 UDP，失敗自動走 TCP）。
+</div>
+
+<h2>連線參數（供核對）</h2>
+<table>
+<tr><th>項目</th><th>值</th></tr>
+<tr><td>伺服器</td><td><code>nicklam.duckdns.org</code></td></tr>
+<tr><td>UDP 首選</td><td><b>1194</b>/udp</td></tr>
+<tr><td>TCP 備援</td><td><b>8443</b>/tcp</td></tr>
+<tr><td>數據加密</td><td>AES-256-GCM</td></tr>
+<tr><td>認證</td><td>SHA384 · TLS 1.2+ · TLS-Crypt</td></tr>
+</table>
+
+<h2>步驟</h2>
+<ol class="steps">
+<li><b>安裝 OpenVPN Connect</b>
+App Store 搜尋 <b>OpenVPN Connect</b>，發佈者為 <b>OpenVPN</b>。</li>
+
+<li><b>把 .ovpn 傳到 iPhone</b>
+最方便是 <b>AirDrop</b>（Mac 或另一部 iPhone）。沒有 AirDrop 就存到
+iCloud Drive 或用電郵寄給自己。</li>
+
+<li><b>儲存到「檔案」App</b>
+如果是從「郵件」開啟，長按附件 → <b>分享</b> → <b>儲存到檔案</b> →
+選 <code>我的 iPhone</code> 或 iCloud Drive。
+（跳過這步，VPN App 會找不到檔案。）</li>
+
+<li><b>匯入到 App</b>
+打開 OpenVPN Connect → 右上 <b>＋</b> → <b>Import Profile</b> → <b>File</b> →
+在「檔案」瀏覽器找到那份 <code>.ovpn</code> → 點選。</li>
+
+<li><b>確認並儲存</b>
+顯示 <b>Imported Profile</b> 後按 <b>Add</b>。</li>
+
+<li><b>連線</b>
+在清單把該設定的開關打開 → 系統彈出
+「OpenVPN Connect 想加入 VPN 配置」→ 按 <b>允許</b> → Face ID / Touch ID 確認。</li>
+
+<li><b>確認已連上</b>
+App 內顯示 <b>CONNECTED</b>，狀態列出現 <b>VPN</b> 圖示。</li>
+</ol>
+
+<h2>驗證</h2>
+<p>用 Safari 搜尋 <code>what is my ip</code>，應顯示你屋企的對外 IP。</p>
+
+<h2>連不上怎麼辦</h2>
+<table>
+<tr><th>現象</th><th>處理</th></tr>
+<tr><td>檔案在「檔案」App 找不到</td><td>回到第 3 步，一定要「儲存到檔案」</td></tr>
+<tr><td>匯入後 App 內沒有出現</td><td>重開 OpenVPN Connect；仍不行就刪掉重新匯入</td></tr>
+<tr><td>一直 timeout</td><td>換 <code>-tcp.ovpn</code>（走 8443/TCP）；公共 Wi-Fi 常封 UDP</td></tr>
+<tr><td>連線後某些 App 用不到</td>
+    <td>部分 App 不支援 VPN 下的 IPv6。請管理員確認 IPv6 設定或改用 WireGuard</td></tr>
+</table>
+
+<div class="warn">
+<b>「低耗電模式」會斷線</b>
+iOS 的低耗電模式會限制背景網絡。長期使用請到
+「設定 → 電池」關閉低耗電模式，或在 VPN App 內開啟 «On Demand»（按需連線）。
+</div>
+
+<p><a href="android.html">Android 版本 →</a> · <a href="windows.html">Windows 版本 →</a></p>
+</main>
+<footer>
+  Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WireGuard · Android · Nick VPN 設定指南</title>
+<meta name="description" content="WireGuard 官方 App 匯入 .conf">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="brand" href="../index.html"><span class="dot"></span>
+    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+  <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html">OpenVPN · Android</a><a href="../openvpn/ios.html">OpenVPN · iOS</a><a href="../openvpn/windows.html">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html">IPsec · iOS</a><a href="../ipsec/windows.html">IPsec · Windows</a><a href="../wireguard/android.html" class="on">WireGuard · Android</a><a href="../wireguard/ios.html">WireGuard · iOS</a><a href="../wireguard/windows.html">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
+</div></header>
+<main>
+<div class="crumb"><a href="../index.html">首頁</a> / <a href="../index.html">WireGuard</a> / Android</div>
+<h1>WireGuard · Android</h1>
+<p class="lead">最快、最省電的一種。官方 App 匯入 <code>.conf</code> 即可。</p>
+
+<div class="note">
+<b>你需要的檔案</b>
+<code>&lt;裝置名&gt;.conf</code> —— 單一檔案，內含你的私鑰與伺服器公鑰。
+這個檔案等同密碼，不要外流。
+</div>
+
+<h2>連線參數（供核對）</h2>
+<table>
+<tr><th>項目</th><th>值</th></tr>
+<tr><td>端點</td><td><code>nicklam.duckdns.org:51820</code>（UDP）</td></tr>
+<tr><td>隧道 IP</td><td><code>10.10.0.x</code></td></tr>
+<tr><td>DNS</td><td><code>192.168.167.3</code></td></tr>
+<tr><td>路由</td><td><code>0.0.0.0/0</code>（全部流量走 VPN）</td></tr>
+<tr><td>加密</td><td>ChaCha20-Poly1305 · Curve25519</td></tr>
+</table>
+
+<h2>步驟</h2>
+<ol class="steps">
+<li><b>安裝 WireGuard</b>
+Google Play 搜尋 <b>WireGuard</b>，發佈者 <b>WireGuard Development Team</b>。</li>
+
+<li><b>把 .conf 放到手機</b>
+USB 複製到 <code>Download</code>，或電郵給自己。</li>
+
+<li><b>匯入通道</b>
+打開 App → 右下角 <b>＋</b> → <b>匯入檔案或 QR 碼</b> → <b>從檔案匯入</b> →
+選 <code>&lt;裝置名&gt;.conf</code>。</li>
+
+<li><b>命名</b>
+App 會用檔名當通道名稱，可以改成你認得的名（例如 <code>HK3707</code>）→ <b>建立通道</b>。</li>
+
+<li><b>連線</b>
+在通道右邊把開關打開 → Android 詢問是否允許 VPN 連線 → <b>確定</b>。</li>
+
+<li><b>確認已連上</b>
+通道卡片顯示「<b>已連線</b>」，並出現<b>最後握手</b>時間（例如 2 秒前）。</li>
+</ol>
+
+<h2>驗證</h2>
+<p>瀏覽器查 <code>what is my ip</code>，應顯示屋企 IP。
+App 內的「傳送／接收」數字應該持續增加。</p>
+
+<div class="ok">
+<b>健康指標：「最後握手」</b>
+正常使用時，握手時間會在 2 分鐘內重置。如果顯示「從未」或超過 3 分鐘，
+代表連線已失效（WireGuard 沒有斷線封包，只能靠握手判斷）。
+</div>
+
+<h2>連不上怎麼辦</h2>
+<table>
+<tr><th>現象</th><th>處理</th></tr>
+<tr><td>「最後握手」一直是「從未」</td>
+    <td>UDP 51820 不通。這個協議<b>只走 UDP，沒有 TCP 備援</b> → 改用 OpenVPN TCP 8443</td></tr>
+<tr><td>連上但上不到網</td><td>確認 DNS 設定；或先切飛航模式再回來</td></tr>
+<tr><td>一段時間後自己斷</td>
+    <td>廠商省電策略殺了背景程序。設定電池為「無限制」</td></tr>
+<tr><td>只在 Wi-Fi 通、4G 不通</td><td>電訊商可能封了非標準 UDP 端口</td></tr>
+</table>
+
+<div class="warn">
+<b>WireGuard 沒有「斷線」這回事</b>
+它是無連線協議，App 顯示的最後握手時間才是真相。
+如果顯示已連線但上不到網，多數是握手已經失效。
+</div>
+
+<p><a href="ios.html">iOS 版本 →</a> · <a href="windows.html">Windows 版本 →</a></p>
+</main>
+<footer>
+  Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02
+</footer>
+</body>
+</html>

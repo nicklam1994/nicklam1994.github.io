@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常見問題 · Nick VPN 設定指南</title>
+<meta name="description" content="協議比較、疑難排查、裝置遺失處理">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="brand" href="index.html"><span class="dot"></span>
+    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+  <nav class="main"><a href="index.html">首頁</a><a href="prereq.html">事前準備</a><a href="openvpn/android.html">OpenVPN · Android</a><a href="openvpn/ios.html">OpenVPN · iOS</a><a href="openvpn/windows.html">OpenVPN · Windows</a><a href="ipsec/android.html">IPsec · Android</a><a href="ipsec/ios.html">IPsec · iOS</a><a href="ipsec/windows.html">IPsec · Windows</a><a href="wireguard/android.html">WireGuard · Android</a><a href="wireguard/ios.html">WireGuard · iOS</a><a href="wireguard/windows.html">WireGuard · Windows</a><a href="faq.html" class="on">常見問題</a></nav>
+</div></header>
+<main>
+<div class="crumb"><a href="index.html">首頁</a> / 常見問題</div>
+<h1>常見問題</h1>
+
+<h2>三個協議怎麼選？</h2>
+<table>
+<tr><th></th><th>WireGuard</th><th>OpenVPN</th><th>IPsec IKEv2</th></tr>
+<tr><td>速度</td><td>★★★★★</td><td>★★★☆☆</td><td>★★★★☆</td></tr>
+<tr><td>省電（手機）</td><td>★★★★★</td><td>★★★☆☆</td><td>★★★★☆</td></tr>
+<tr><td>穿透防火牆</td><td>★★☆☆☆<br><small>只有 UDP</small></td>
+    <td>★★★★★<br><small>可走 TCP 8443</small></td><td>★★★☆☆</td></tr>
+<tr><td>需要裝 App</td><td>要</td><td>要</td><td><b>不用（系統內建）</b></td></tr>
+<tr><td>設定難度</td><td>最簡單</td><td>簡單</td><td>中等（憑證）</td></tr>
+</table>
+
+<div class="ok">
+<b>結論</b>
+日常用 <b>WireGuard</b>；被擋時換 <b>OpenVPN TCP 8443</b>；
+不想裝 App 用 <b>IPsec</b>。
+</div>
+
+<h2>連不上，怎麼排查？</h2>
+<ol class="steps">
+<li><b>先確認裝置本身能上網</b>
+關掉 VPN，確認 Wi-Fi 或 4G 正常。這一步能排除一半問題。</li>
+
+<li><b>確認用網域名稱，不是 IP</b>
+必須是 <code>nicklam.duckdns.org</code>。用 IP 會因憑證名稱不符而失敗，
+而且家用 IP 會變。</li>
+
+<li><b>確認端口沒被擋</b>
+<ul>
+<li>WireGuard：<b>51820/udp</b></li>
+<li>OpenVPN：<b>1194/udp</b>，備援 <b>8443/tcp</b></li>
+<li>IPsec：<b>500/udp</b> ＋ <b>4500/udp</b></li>
+</ul>
+酒店、學校、公司常封 UDP。這時只有 <b>OpenVPN TCP 8443</b> 有機會通過。</li>
+
+<li><b>確認憑證沒有過期或被撤銷</b>
+IPsec 與 OpenVPN 都需要有效憑證。若你換過手機或曾要求撤銷，需要重新簽發。</li>
+
+<li><b>換一種協議測試</b>
+如果 WireGuard 不通但 OpenVPN TCP 通，問題在網絡封鎖而不是設定。</li>
+</ol>
+
+<h2>連上了但上不到網</h2>
+<table>
+<tr><th>可能原因</th><th>處理</th></tr>
+<tr><td>DNS 沒生效</td><td>斷開重連；或手動把 DNS 設為 <code>192.168.167.3</code></td></tr>
+<tr><td>IPv6 衝突</td><td>部分網絡下 IPv6 優先會導致失敗，暫時關閉裝置的 IPv6</td></tr>
+<tr><td>存取權限設成「僅內網」</td><td>請管理員改成「僅外網」或「全部」</td></tr>
+<tr><td>路由未生效</td><td>裝置上其他 VPN 或防火牆軟件干擾，先全部關掉</td></tr>
+</table>
+
+<h2>連上了但進不到屋企的 NAS / 電腦</h2>
+<p>這是<b>伺服器端的存取政策</b>，不是你的設定問題。每個裝置可以設成：</p>
+<table>
+<tr><th>政策</th><th>能上網</th><th>能進內網</th></tr>
+<tr><td>全部</td><td>可以</td><td>可以</td></tr>
+<tr><td>僅外網</td><td>可以</td><td>不可以</td></tr>
+<tr><td>僅內網</td><td>不可以</td><td>可以（含白名單例外）</td></tr>
+</table>
+<p>需要調整請找管理員，說出你的裝置名即可。</p>
+
+<h2>可以同時連幾部裝置？</h2>
+<p>每個裝置有獨立憑證／金鑰，數量由管理員控制。同一個裝置重新連線時，
+舊連線會被取代（不會有兩條並存）。</p>
+
+<h2>會不會被記錄我看了什麼？</h2>
+<p>伺服器記錄的是<b>連線事件</b>：哪個裝置、什麼時間、來源 IP、上下載位元組數。
+<b>不記錄</b>你瀏覽的網站內容或 DNS 查詢明細（除了故障排查時的臨時日誌）。</p>
+<p>但請注意：VPN 只加密「你的裝置 → 屋企路由器」這一段，
+離開屋企路由器之後的流量跟平常上網一樣。</p>
+
+<h2>裝置遺失或被盜</h2>
+<ol class="steps">
+<li><b>立即通知管理員撤銷該裝置</b>
+說出裝置名，管理員會在伺服器撤銷憑證或刪除金鑰。</li>
+
+<li><b>不要只刪 App</b>
+刪 App 不會令檔案內的私鑰失效。必須在伺服器端撤銷。</li>
+
+<li><b>之後重新簽發</b>
+如果裝置找回來，可以重新簽發一組新的憑證。</li>
+</ol>
+
+<h2>換了手機 / 重裝系統</h2>
+<p>裝置名要沿用原本的（例如 <code>Nick-Xiaomi-13-Pro</code>），
+或請管理員用新名字簽發。IPsec 的憑證 CN 必須與你在手機上填的
+「本機識別碼」一致。</p>
+
+<h2>為什麼慢？</h2>
+<ul>
+<li><b>上傳頻寬</b>：家用寬頻的上載通常遠低於下載，VPN 上載會受限</li>
+<li><b>物理距離</b>：你離屋企越遠，延遲越高</li>
+<li><b>協議</b>：WireGuard 最快；OpenVPN 走 TCP 會比 UDP 慢</li>
+<li><b>轉碼／加密</b>：舊裝置的 CPU 可能成為瓶頸</li>
+</ul>
+</main>
+<footer>
+  Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02
+</footer>
+</body>
+</html>

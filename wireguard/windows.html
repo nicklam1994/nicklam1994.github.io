@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WireGuard · Windows · Nick VPN 設定指南</title>
+<meta name="description" content="WireGuard for Windows 匯入 .conf">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="brand" href="../index.html"><span class="dot"></span>
+    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+  <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html">OpenVPN · Android</a><a href="../openvpn/ios.html">OpenVPN · iOS</a><a href="../openvpn/windows.html">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html">IPsec · iOS</a><a href="../ipsec/windows.html">IPsec · Windows</a><a href="../wireguard/android.html">WireGuard · Android</a><a href="../wireguard/ios.html">WireGuard · iOS</a><a href="../wireguard/windows.html" class="on">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
+</div></header>
+<main>
+<div class="crumb"><a href="../index.html">首頁</a> / <a href="../index.html">WireGuard</a> / Windows</div>
+<h1>WireGuard · Windows</h1>
+<p class="lead">三個平台中最簡單的一個：裝好、匯入、啟用，三步完成。</p>
+
+<div class="note">
+<b>你需要的檔案</b>
+<code>&lt;裝置名&gt;.conf</code> —— 單一檔案，內含你的私鑰與伺服器公鑰。
+這個檔案等同密碼，不要外流。
+</div>
+
+<h2>連線參數（供核對）</h2>
+<table>
+<tr><th>項目</th><th>值</th></tr>
+<tr><td>端點</td><td><code>nicklam.duckdns.org:51820</code>（UDP）</td></tr>
+<tr><td>隧道 IP</td><td><code>10.10.0.x</code></td></tr>
+<tr><td>DNS</td><td><code>192.168.167.3</code></td></tr>
+<tr><td>路由</td><td><code>0.0.0.0/0</code>（全部流量走 VPN）</td></tr>
+<tr><td>加密</td><td>ChaCha20-Poly1305 · Curve25519</td></tr>
+</table>
+
+<h2>步驟</h2>
+<ol class="steps">
+<li><b>下載並安裝</b>
+到 <a href="https://www.wireguard.com/install/" target="_blank" rel="noopener">
+wireguard.com/install</a> 下載 Windows 安裝檔並執行。
+安裝過程需要管理員權限（會安裝一張虛擬網卡）。</li>
+
+<li><b>匯入通道</b>
+打開 WireGuard → 左下角 <b>新增通道</b> → <b>從檔案匯入</b> →
+選 <code>&lt;裝置名&gt;.conf</code>。</li>
+
+<li><b>啟用</b>
+在清單選中該通道 → 按 <b>啟用</b>（或雙擊）。</li>
+
+<li><b>確認已連上</b>
+通道列會變<b>綠色</b>，右側顯示傳送／接收位元組數，
+並出現「最新握手」時間。</li>
+</ol>
+
+<h2>驗證</h2>
+<pre>ipconfig</pre>
+<p>會多出一張 <b>WireGuard Tunnel</b> 網卡，IPv4 為 <code>10.10.0.x</code>。
+瀏覽器查 IP 應顯示屋企 IP。</p>
+
+<h2>連不上怎麼辦</h2>
+<table>
+<tr><th>現象</th><th>處理</th></tr>
+<tr><td>啟用後變黃色／沒有握手</td><td>UDP 51820 被阻 → 改用 OpenVPN TCP 8443</td></tr>
+<tr><td>提示「無法建立網路介面」</td><td>需要管理員權限，右鍵以系統管理員執行</td></tr>
+<tr><td>能用但速度慢</td><td>檢查是否有其他 VPN 或虛擬網卡衝突</td></tr>
+<tr><td>公司電腦裝不到</td><td>需要系統管理員權限安裝驅動，改用 OpenVPN（免驅動安裝權限較低）</td></tr>
+</table>
+
+<div class="ok">
+<b>建議</b>
+Windows 上 WireGuard 是三者中最穩定的選擇 —— 沒有憑證存放位置的問題，
+沒有 IKEv2 的錯誤代碼迷宮，裝完就能用。
+</div>
+
+<p><a href="android.html">Android 版本 →</a> · <a href="ios.html">iOS 版本 →</a></p>
+</main>
+<footer>
+  Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02
+</footer>
+</body>
+</html>

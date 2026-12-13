@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPsec · iOS · Nick VPN 設定指南</title>
+<meta name="description" content="iOS 內建 IKEv2 設定，安裝 .p12 描述檔">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="brand" href="../index.html"><span class="dot"></span>
+    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+  <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html">OpenVPN · Android</a><a href="../openvpn/ios.html">OpenVPN · iOS</a><a href="../openvpn/windows.html">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html" class="on">IPsec · iOS</a><a href="../ipsec/windows.html">IPsec · Windows</a><a href="../wireguard/android.html">WireGuard · Android</a><a href="../wireguard/ios.html">WireGuard · iOS</a><a href="../wireguard/windows.html">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
+</div></header>
+<main>
+<div class="crumb"><a href="../index.html">首頁</a> / <a href="../index.html">IPsec</a> / iOS</div>
+<h1>IPsec IKEv2 · iPhone / iPad</h1>
+<p class="lead">用系統內建 VPN，不需安裝 App。AirDrop 傳 <code>.p12</code> 最方便。</p>
+
+<div class="note">
+<b>你需要的東西</b>
+<code>&lt;裝置名&gt;.p12</code> 憑證包 ＋ <b>匯入密碼</b>（由管理員另行告知）。
+<code>.p12</code> 內含你的憑證與私鑰，等同身份證，不要外流。
+</div>
+
+<h2>連線參數（設定時要對上）</h2>
+<table>
+<tr><th>項目</th><th>值</th><th>說明</th></tr>
+<tr><td>伺服器位址</td><td><code>nicklam.duckdns.org</code></td><td>不可用 IP</td></tr>
+<tr><td>遠端識別碼 / Remote ID</td><td><code>nicklam.duckdns.org</code></td>
+    <td>必須與伺服器憑證的 SAN 一致</td></tr>
+<tr><td>本機識別碼 / Local ID</td><td><b>你的裝置名</b></td>
+    <td>必須與你的憑證 CN <b>完全一致</b>（大小寫、連字號）</td></tr>
+<tr><td>認證方式</td><td>憑證（Certificate）</td><td>不需要帳號密碼</td></tr>
+<tr><td>伺服器憑證 CN</td><td><code>HK3707-ipsec-server</code></td>
+    <td>CA：<code>HK3707-IPsec-CA</code></td></tr>
+<tr><td>協議</td><td>IKEv2</td><td>RSA 2048 · AES-GCM</td></tr>
+</table>
+
+<div class="warn">
+<b>最常見的失敗原因</b>
+「本機識別碼」與憑證 CN 不一致。伺服器只接受與憑證主體相符的識別碼。
+如果你拿到 <code>Nick-Xiaomi-13-Pro.p12</code>，識別碼就必須是
+<code>Nick-Xiaomi-13-Pro</code>，不能寫成 <code>nick-xiaomi-13-pro</code>
+或 <code>Nick Xiaomi 13 Pro</code>。
+</div>
+
+<div class="note">
+<b>關於「同時只能一台」</b>
+這個節點允許同一裝置重新連線時取代舊連線。換網絡（Wi-Fi → 4G）時
+若卡住，先手動斷開再連。
+</div>
+
+<h2>步驟</h2>
+<ol class="steps">
+<li><b>把 .p12 傳到 iPhone</b>
+用 <b>AirDrop</b> 從 Mac 傳送，或在「檔案」App 存好再分享。
+建議也把 CA 憑證（<code>.crt</code>）一併傳過去，部分系統版本需要它。</li>
+
+<li><b>安裝描述檔</b>
+點擊 <code>.p12</code> → 系統提示「<b>已下載描述檔</b>」→ 打開
+<code>設定</code> → 頂部會出現 <b>已下載描述檔</b> → 點入 → <b>安裝</b>。
+輸入 <b>匯入密碼</b> → 安裝 → 輸入螢幕鎖密碼 → 再次「安裝」。</li>
+
+<li><b>（如系統要求）信任 CA</b>
+若曾安裝 CA 憑證：<code>設定 → 一般 → 關於本機 → 憑證信任設定</code> →
+把該 CA 的開關打開。</li>
+
+<li><b>新增 VPN 設定</b>
+<pre>設定 → 一般 → VPN 與裝置管理 → VPN → 加入 VPN 設定
+→ 類型：<b>IKEv2</b></pre>
+<ul>
+<li>描述：<code>HK3707</code></li>
+<li>伺服器：<code>nicklam.duckdns.org</code></li>
+<li>遠端識別碼：<code>nicklam.duckdns.org</code></li>
+<li>本機識別碼：<b>你的裝置名</b>（例：<code>Nick-Xiaomi-13-Pro</code>）</li>
+<li>認證 → <b>憑證</b> → 選剛剛安裝的那一張</li>
+<li>「使用者認證」不需要填帳號密碼</li>
+</ul>
+按右上 <b>完成</b>。</li>
+
+<li><b>連線</b>
+在 VPN 列表把 <code>HK3707</code> 的開關打開。</li>
+
+<li><b>確認已連上</b>
+狀態列出現 <b>VPN</b> 字樣。</li>
+</ol>
+
+<h2>驗證</h2>
+<p>Safari 查 <code>what is my ip</code>，應顯示屋企 IP。</p>
+
+<h2>連不上怎麼辦</h2>
+<table>
+<tr><th>現象</th><th>處理</th></tr>
+<tr><td>描述檔安裝後看不到憑證</td>
+    <td>到 <code>設定 → 一般 → VPN 與裝置管理</code>，
+        確認描述檔狀態是「已安裝」而非「已下載」</td></tr>
+<tr><td>一直「正在連線」</td>
+    <td>多數是 UDP 500/4500 被阻。換網絡測試；或改用 OpenVPN / WireGuard</td></tr>
+<tr><td>「伺服器未回應」</td>
+    <td>確認用網域名稱而非 IP；確認 DDNS 已更新</td></tr>
+<tr><td>認證失敗</td><td>本機識別碼與憑證 CN 不符，逐字核對</td></tr>
+</table>
+
+<div class="warn">
+<b>iOS 對憑證很嚴格</b>
+「遠端識別碼」必須與伺服器憑證的 SAN（<code>nicklam.duckdns.org</code>）一致。
+若你改了 DDNS 網域，這裡也要跟著改，否則會直接拒絕連線。
+</div>
+
+<p><a href="android.html">Android 版本 →</a> · <a href="windows.html">Windows 版本 →</a></p>
+</main>
+<footer>
+  Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02
+</footer>
+</body>
+</html>

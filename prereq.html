@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>事前準備 · Nick VPN 設定指南</title>
+<meta name="description" content="取得設定檔、確認裝置名、傳檔案到裝置">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="brand" href="index.html"><span class="dot"></span>
+    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+  <nav class="main"><a href="index.html">首頁</a><a href="prereq.html" class="on">事前準備</a><a href="openvpn/android.html">OpenVPN · Android</a><a href="openvpn/ios.html">OpenVPN · iOS</a><a href="openvpn/windows.html">OpenVPN · Windows</a><a href="ipsec/android.html">IPsec · Android</a><a href="ipsec/ios.html">IPsec · iOS</a><a href="ipsec/windows.html">IPsec · Windows</a><a href="wireguard/android.html">WireGuard · Android</a><a href="wireguard/ios.html">WireGuard · iOS</a><a href="wireguard/windows.html">WireGuard · Windows</a><a href="faq.html">常見問題</a></nav>
+</div></header>
+<main>
+<div class="crumb"><a href="index.html">首頁</a> / 事前準備</div>
+<h1>事前準備</h1>
+<p class="lead">開始之前，先把檔案與資訊準備好，後面九篇都會用到。</p>
+
+<h2>1. 向管理員索取你的設定檔</h2>
+<p>每個裝置有<b>專屬</b>的憑證或金鑰，不能共用。按協議會拿到不同的檔案：</p>
+
+<table>
+<tr><th>協議</th><th>你會拿到</th><th>格式</th></tr>
+<tr><td>OpenVPN</td><td><code>&lt;裝置名&gt;.ovpn</code>（一份檔案已內含所有憑證）</td><td>純文字</td></tr>
+<tr><td>IPsec</td><td><code>&lt;裝置名&gt;.p12</code> ＋ <b>匯入密碼</b></td><td>PKCS#12 憑證包</td></tr>
+<tr><td>WireGuard</td><td><code>&lt;裝置名&gt;.conf</code></td><td>純文字</td></tr>
+</table>
+
+<div class="warn">
+<b>安全提醒</b>
+<code>.ovpn</code> 與 <code>.conf</code> 內含你的<b>私鑰</b>，<code>.p12</code> 內含<b>私鑰</b>。
+等同密碼，不要貼上網、不要放公開雲端硬碟、不要傳到群組。
+裝置退役或手機遺失時，請通知管理員撤銷，不要只刪 App。
+</div>
+
+<h2>2. 確認你的裝置名稱</h2>
+<p>檔案名就是你的裝置名，例如 <code>Nick-Xiaomi-13-Pro</code>。
+<b>IPsec 的設定會用到它</b>，而且必須完全一致（大小寫、連字號都要一樣）。</p>
+
+<h3>想核對自己的裝置名？</h3>
+<p>問管理員，或在伺服器的 VPN 管理頁面查看裝置清單。</p>
+
+<h2>3. 把檔案傳到裝置上</h2>
+<table>
+<tr><th>平台</th><th>最方便的方法</th></tr>
+<tr><td>Android</td><td>USB 線複製到 <code>Download</code>；或用電郵寄給自己</td></tr>
+<tr><td>iPhone / iPad</td><td><b>AirDrop</b> 最順；或存到「檔案」App；電郵附件要先另存</td></tr>
+<tr><td>Windows</td><td>下載到 <code>下載</code> 資料夾，或直接用 USB</td></tr>
+</table>
+
+<div class="note">
+<b>iPhone 特別注意</b>
+在「郵件」App 長按附件只能預覽，要先按「分享」→「儲存到檔案」，
+之後才可以在 VPN App 或「設定」裡揀到它。
+</div>
+
+<h2>4. 確認可以上網</h2>
+<p>VPN 建立後會接管預設路由，所以安裝前請先確認裝置本身能正常上網，
+否則之後很難判斷問題出在哪。</p>
+
+<h2>下一步</h2>
+<p>回到 <a href="index.html">首頁</a>，按你的平台選擇教學。</p>
+</main>
+<footer>
+  Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02
+</footer>
+</body>
+</html>

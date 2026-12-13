@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenVPN · Android · Nick VPN 設定指南</title>
+<meta name="description" content="OpenVPN Connect 匯入 .ovpn，Android 逐步教學">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+<header><div class="hwrap">
+  <a class="brand" href="../index.html"><span class="dot"></span>
+    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+  <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html" class="on">OpenVPN · Android</a><a href="../openvpn/ios.html">OpenVPN · iOS</a><a href="../openvpn/windows.html">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html">IPsec · iOS</a><a href="../ipsec/windows.html">IPsec · Windows</a><a href="../wireguard/android.html">WireGuard · Android</a><a href="../wireguard/ios.html">WireGuard · iOS</a><a href="../wireguard/windows.html">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
+</div></header>
+<main>
+<div class="crumb"><a href="../index.html">首頁</a> / <a href="../index.html">OpenVPN</a> / Android</div>
+<h1>OpenVPN · Android</h1>
+<p class="lead">用官方 App 匯入單一 <code>.ovpn</code> 檔案，約 2 分鐘完成。</p>
+
+<div class="note">
+<b>你需要的檔案</b>
+<code>&lt;裝置名&gt;.ovpn</code> —— 單一檔案，憑證已內嵌，不需要額外的
+<code>.crt</code> / <code>.key</code>。
+管理員可能同時給你 <code>-udp.ovpn</code> 與 <code>-tcp.ovpn</code>，
+預設那份已經包含兩個備援伺服器（先試 UDP，失敗自動走 TCP）。
+</div>
+
+<h2>連線參數（供核對）</h2>
+<table>
+<tr><th>項目</th><th>值</th></tr>
+<tr><td>伺服器</td><td><code>nicklam.duckdns.org</code></td></tr>
+<tr><td>UDP 首選</td><td><b>1194</b>/udp</td></tr>
+<tr><td>TCP 備援</td><td><b>8443</b>/tcp</td></tr>
+<tr><td>數據加密</td><td>AES-256-GCM</td></tr>
+<tr><td>認證</td><td>SHA384 · TLS 1.2+ · TLS-Crypt</td></tr>
+</table>
+
+<h2>步驟</h2>
+<ol class="steps">
+<li><b>安裝 OpenVPN Connect</b>
+打開 Google Play，搜尋 <b>OpenVPN Connect</b>，確認發佈者是
+<b>OpenVPN Technologies</b>（官方）。不要裝第三方或來源不明的 APK。</li>
+
+<li><b>把 .ovpn 放到手機</b>
+用 USB 複製到 <code>Download</code> 資料夾，或寄到自己的電郵再下載。</li>
+
+<li><b>匯入設定檔</b>
+打開 OpenVPN Connect → 右上角 <b>＋</b> → <b>Import Profile</b> → <b>File</b> →
+在檔案選擇器找到 <code>&lt;裝置名&gt;.ovpn</code> → 選取。</li>
+
+<li><b>確認匯入</b>
+畫面會顯示 <b>Imported Profile</b>，按 <b>OK</b>。清單會多出一項你的設定。</li>
+
+<li><b>連線</b>
+在該項目右邊把開關打開。Android 會問「是否允許 VPN 連線」→ 按 <b>確定 / 允許</b>。</li>
+
+<li><b>確認已連上</b>
+App 內狀態變成 <b>CONNECTED</b>（綠色），並開始顯示上／下載流量。</li>
+</ol>
+
+<h2>驗證</h2>
+<p>連線後打開瀏覽器搜尋 <code>what is my ip</code>，
+<b>應該顯示你屋企的對外 IP</b>，而不是你當前所在網絡的 IP。</p>
+
+<div class="ok">
+<b>成功標誌</b>
+App 顯示 CONNECTED ＋ 瀏覽器顯示屋企 IP。兩者同時成立才算真正通了。
+</div>
+
+<h2>連不上怎麼辦</h2>
+<table>
+<tr><th>現象</th><th>處理</th></tr>
+<tr><td>一直轉圈、最後 timeout</td>
+    <td>目的網絡可能封了 UDP。改用 <code>-tcp.ovpn</code> 那份（走 <b>8443/TCP</b>）</td></tr>
+<tr><td>顯示 AUTH_FAILED</td>
+    <td>憑證被撤銷或檔案過期，聯絡管理員</td></tr>
+<tr><td>連上但上不到網</td>
+    <td>先試飛行模式重開；仍有問題請管理員檢查你的「存取權限」設定</td></tr>
+<tr><td>連上但入不到屋企 NAS</td>
+    <td>你的存取權限可能設為「僅外網」，請管理員調整</td></tr>
+</table>
+
+<div class="warn">
+<b>省電注意</b>
+Android 的「省電模式」或廠商（小米／華為／OPPO）的後台限制會殺掉 VPN。
+請到「設定 → 應用程式 → OpenVPN Connect → 電池」設為<b>無限制</b>，
+否則鎖屏一段時間後會斷線。
+</div>
+
+<p><a href="ios.html">iOS 版本 →</a> · <a href="windows.html">Windows 版本 →</a></p>
+</main>
+<footer>
+  Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02
+</footer>
+</body>
+</html>
