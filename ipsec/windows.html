@@ -17,7 +17,7 @@
 <main>
 <div class="crumb"><a href="../index.html">首頁</a> / <a href="../index.html">IPsec</a> / Windows</div>
 <h1>IPsec IKEv2 · Windows</h1>
-<p class="lead">三種協議中步驟最多的一種 —— 憑證必須裝到「本機電腦」，不是「目前使用者」。</p>
+<p class="lead">雙擊兩個檔案，裝好，建立連線。全程約 3 分鐘。</p>
 
 <div class="note">
 <b>你需要的東西</b>
@@ -53,77 +53,87 @@
 若卡住，先手動斷開再連。
 </div>
 
-<div class="warn">
-<b>先讀這段</b>
-Windows 內建 IKEv2 對憑證存放位置非常挑剔。憑證裝錯位置會直接報
-<b>錯誤 13806</b>「沒有可用來建立此連線的憑證」。
-如果試完本篇仍連不上，<b>建議直接用 WireGuard 或 OpenVPN</b> —— 那是更省時的路。
+<div class="danger">
+<b>唯一要記住的事</b>
+兩張憑證<b>都必須選「本機電腦 (Local Machine)」</b>，不可以選「目前使用者」。<br>
+選錯的話，連線時報 <b>13806</b>，而且不會告訴你是哪一張錯。
 </div>
+
+<table>
+<tr><th>檔案</th><th>雙擊後選</th><th>放進哪個存放區</th></tr>
+<tr><td><code>VPN-IPsec-CA.crt</code></td><td><b>本機電腦</b></td>
+    <td><b>信任的根憑證授權單位</b></td></tr>
+<tr><td><code>&lt;裝置名&gt;.p12</code></td><td><b>本機電腦</b></td>
+    <td><b>個人</b></td></tr>
+</table>
 
 <h2>步驟</h2>
 <ol class="steps">
-<li><b>（如有）先安裝 CA 憑證到「受信任的根憑證授權單位」</b>
-開始功能表搜尋 <code>certlm.msc</code> → 開啟（需管理員）。
-左側展開 <b>受信任的根憑證授權單位 → 憑證</b> → 右鍵 → <b>所有工作 → 匯入</b> →
-選 <code>VPN-IPsec-CA.crt</code> → 完成。</li>
+<li><b>雙擊 CA 根憑證</b>
+<code>VPN-IPsec-CA.crt</code> 雙擊 → <b>安裝憑證</b> →
+存放位置選 <b>本機電腦</b> → 下一步 →
+選 <b>將所有憑證放入以下的存放區</b> → <b>瀏覽</b> →
+選 <b>信任的根憑證授權單位</b> → 確定 → 下一步 → 完成。</li>
 
-<li><b>安裝 .p12 到「個人」存放區</b>
-在同一個 <code>certlm.msc</code> 視窗 → <b>個人 → 憑證</b> → 右鍵 →
-<b>所有工作 → 匯入</b> → 選 <code>&lt;裝置名&gt;.p12</code> →
-輸入<b>匯入密碼</b> → 勾選「<b>金鑰可匯出</b>」（方便日後備份）→ 完成。
-
-<div class="danger">
-<b>一定要用 <code>certlm.msc</code>（本機電腦）</b>
-用 <code>certmgr.msc</code>（目前使用者）裝的話，VPN 連線時找不到憑證，
-就會報 13806。
-</div></li>
-
-<li><b>確認憑證已就位</b>
-在 <b>個人 → 憑證</b> 應該看到一張「發給 <code>&lt;你的裝置名&gt;</code>」的憑證，
-滑鼠移上去確認它有<b>私密金鑰</b>圖示（鑰匙圖案）。沒有私鑰就無法認證。</li>
+<li><b>雙擊客戶端憑證</b>
+<code>&lt;裝置名&gt;.p12</code> 雙擊 → 下一步 → 輸入<b>匯入密碼</b> →
+勾選 <b>標記此金鑰為可匯出</b> → 下一步 →
+存放位置選 <b>本機電腦</b> →
+存放區選 <b>個人</b> → 下一步 → 完成。</li>
 
 <li><b>建立 VPN</b>
 <pre>設定 → 網路與網際網路 → VPN → 新增 VPN 連線</pre>
 <ul>
-<li>VPN 提供者：<b>Windows (內建)</b></li>
-<li>連線名稱：<code>VPN</code></li>
-<li>伺服器名稱或位址：<code>vpn.example.com</code></li>
+<li>提供者：<b>Windows (內建)</b></li>
+<li>名稱：<code>VPN</code></li>
+<li>伺服器位址：<code>vpn.example.com</code></li>
 <li>VPN 類型：<b>IKEv2</b></li>
 <li>登入資訊類型：<b>憑證</b></li>
 </ul>
-儲存。</li>
+儲存 → 連線。</li>
 
-<li><b>連線</b>
-在 VPN 列表點 <code>VPN</code> → <b>連線</b>。</li>
-
-<li><b>確認已連上</b>
-<code>ipconfig</code> 會多一張介面，IPv4 為 <code>10.x.x.x</code>。</li>
+<li><b>確認連上</b>
+<code>ipconfig</code> 會多一張介面，IPv4 在 <code>10.x.x.10</code> –
+<code>10.x.x.250</code> 之內。再 <code>ping 10.x.x.1</code> 應該通。</li>
 </ol>
 
-<h2>驗證</h2>
-<pre>ipconfig
-ping 10.x.x.1</pre>
-<p>能 ping 通閘道即代表隧道已建立。再用瀏覽器查 IP。</p>
+<div class="warn">
+<b>如果雙擊後沒有問「存放位置」</b>
+有些 Windows 版本會直接跳到密碼頁，那就等於裝進了「目前使用者」——
+這正是 13806 的成因。改用 <code>certlm.msc</code>：
+左側 <b>個人</b>（或 <b>信任的根憑證授權單位</b>）→ 右鍵 →
+<b>所有工作 ▸ 匯入</b> → 選檔案 → 完成。
+</div>
 
-<h2>錯誤代碼對照</h2>
+<h2>30 秒驗證（建議做一次）</h2>
+<p>PowerShell 貼上這兩行，兩邊都要有輸出才算裝對：</p>
+<pre>Get-ChildItem Cert:\LocalMachine\My | Format-List Subject, HasPrivateKey
+Get-ChildItem Cert:\LocalMachine\Root | Format-List Subject</pre>
+<p>第一行：找到你的裝置名，且 <code>HasPrivateKey : True</code>。<br>
+第二行：找到 <code>VPN-IPsec-CA</code>。</p>
+<p>看不到？那就是裝到「目前使用者」去了 —— 用上面的 <code>certlm.msc</code> 重裝。</p>
+
+<h2>仍然報 13806</h2>
+<p>憑證位置都對、也有私鑰，卻還是 13806，通常是 <b>EKU 不符</b>：
+Windows 8 以後要求電腦憑證同時帶「用戶端驗證」與「伺服器驗證」兩個 EKU。
+以系統管理員執行這行即可（只影響這一部機，可回滾）：</p>
+<pre>REG ADD HKLM\SYSTEM\CurrentControlSet\Services\RasMan\Parameters /v DisableIKENameEkuCheck /t REG_DWORD /d 0x1 /f</pre>
+
+<h2>錯誤對照</h2>
 <table>
-<tr><th>錯誤</th><th>意思</th><th>處理</th></tr>
-<tr><td><b>13806</b></td><td>找不到可用的憑證</td>
-    <td>憑證裝到「目前使用者」了。改用 <code>certlm.msc</code> 重裝到本機</td></tr>
-<tr><td><b>809</b></td><td>遠端伺服器沒有回應</td>
-    <td>UDP 500/4500 被防火牆或 ISP 阻擋；換網絡測試</td></tr>
-<tr><td><b>789</b></td><td>嘗試 IPSec 通道時失敗</td>
-    <td>通常是 NAT 或中間設備干擾；Router 後方常見</td></tr>
-<tr><td><b>691</b></td><td>認證失敗</td>
-    <td>憑證 CN 與伺服器期待的不符，或憑證已撤銷</td></tr>
-<tr><td><b>868</b></td><td>找不到名稱</td><td>DNS 未解析 <code>vpn.example.com</code></td></tr>
+<tr><th>錯誤</th><th>成因</th><th>處理</th></tr>
+<tr><td><b>13806</b></td><td>憑證不在本機電腦／沒有私鑰／EKU 不符</td>
+    <td>做上面兩段驗證</td></tr>
+<tr><td><b>13801</b></td><td>CA 根憑證不受信任，或伺服器名稱與憑證不符</td>
+    <td>重裝 CA 到信任的根；伺服器欄位用 <code>vpn.example.com</code></td></tr>
+<tr><td><b>789</b></td><td>NAT 穿越失敗</td><td>換個網絡測試；或改用 OpenVPN</td></tr>
+<tr><td><b>809</b></td><td>UDP 500/4500 被封</td><td>改用 OpenVPN TCP 8443</td></tr>
+<tr><td><b>868</b></td><td>DNS 解析不到</td><td><code>nslookup vpn.example.com</code></td></tr>
 </table>
 
 <div class="ok">
-<b>實用建議</b>
-Windows 上如果 IKEv2 一直卡在 13806 / 789，不要繼續跟註冊表搏鬥。
-改用 <b>OpenVPN</b>（5 分鐘搞定）或 <b>WireGuard</b>（3 分鐘），
-同樣的節點、同樣的效果。
+<b>裝完記得刪掉 .p12</b>
+裡面有你的私鑰。憑證已進 Windows 存放區，<code>Downloads</code> 那份刪掉。
 </div>
 
 <p><a href="android.html">Android 版本 →</a> · <a href="ios.html">iOS 版本 →</a></p>
