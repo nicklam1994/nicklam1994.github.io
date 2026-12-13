@@ -11,7 +11,7 @@
 <body>
 <header><div class="hwrap">
   <a class="brand" href="index.html"><span class="dot"></span>
-    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+    <span>Nick VPN 設定指南 <small>VPN</small></span></a>
   <nav class="main"><a href="index.html">首頁</a><a href="prereq.html">事前準備</a><a href="openvpn/android.html">OpenVPN · Android</a><a href="openvpn/ios.html">OpenVPN · iOS</a><a href="openvpn/windows.html">OpenVPN · Windows</a><a href="ipsec/android.html">IPsec · Android</a><a href="ipsec/ios.html">IPsec · iOS</a><a href="ipsec/windows.html">IPsec · Windows</a><a href="wireguard/android.html">WireGuard · Android</a><a href="wireguard/ios.html">WireGuard · iOS</a><a href="wireguard/windows.html">WireGuard · Windows</a><a href="faq.html" class="on">常見問題</a></nav>
 </div></header>
 <main>
@@ -41,7 +41,7 @@
 關掉 VPN，確認 Wi-Fi 或 4G 正常。這一步能排除一半問題。</li>
 
 <li><b>確認用網域名稱，不是 IP</b>
-必須是 <code>nicklam.duckdns.org</code>。用 IP 會因憑證名稱不符而失敗，
+必須是 <code>vpn.example.com</code>。用 IP 會因憑證名稱不符而失敗，
 而且家用 IP 會變。</li>
 
 <li><b>確認端口沒被擋</b>
@@ -62,7 +62,7 @@ IPsec 與 OpenVPN 都需要有效憑證。若你換過手機或曾要求撤銷�
 <h2>連上了但上不到網</h2>
 <table>
 <tr><th>可能原因</th><th>處理</th></tr>
-<tr><td>DNS 沒生效</td><td>斷開重連；或手動把 DNS 設為 <code>192.168.167.3</code></td></tr>
+<tr><td>DNS 沒生效</td><td>斷開重連；或手動把 DNS 設為 <code>192.168.x.x</code></td></tr>
 <tr><td>IPv6 衝突</td><td>部分網絡下 IPv6 優先會導致失敗，暫時關閉裝置的 IPv6</td></tr>
 <tr><td>存取權限設成「僅內網」</td><td>請管理員改成「僅外網」或「全部」</td></tr>
 <tr><td>路由未生效</td><td>裝置上其他 VPN 或防火牆軟件干擾，先全部關掉</td></tr>
@@ -101,7 +101,7 @@ IPsec 與 OpenVPN 都需要有效憑證。若你換過手機或曾要求撤銷�
 </ol>
 
 <h2>換了手機 / 重裝系統</h2>
-<p>裝置名要沿用原本的（例如 <code>Nick-Xiaomi-13-Pro</code>），
+<p>裝置名要沿用原本的（例如 <code>My-Phone</code>），
 或請管理員用新名字簽發。IPsec 的憑證 CN 必須與你在手機上填的
 「本機識別碼」一致。</p>
 

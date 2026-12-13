@@ -11,7 +11,7 @@
 <body>
 <header><div class="hwrap">
   <a class="brand" href="../index.html"><span class="dot"></span>
-    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+    <span>Nick VPN 設定指南 <small>VPN</small></span></a>
   <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html">OpenVPN · Android</a><a href="../openvpn/ios.html">OpenVPN · iOS</a><a href="../openvpn/windows.html">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html" class="on">IPsec · iOS</a><a href="../ipsec/windows.html">IPsec · Windows</a><a href="../wireguard/android.html">WireGuard · Android</a><a href="../wireguard/ios.html">WireGuard · iOS</a><a href="../wireguard/windows.html">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
 </div></header>
 <main>
@@ -28,22 +28,22 @@
 <h2>連線參數（設定時要對上）</h2>
 <table>
 <tr><th>項目</th><th>值</th><th>說明</th></tr>
-<tr><td>伺服器位址</td><td><code>nicklam.duckdns.org</code></td><td>不可用 IP</td></tr>
-<tr><td>遠端識別碼 / Remote ID</td><td><code>nicklam.duckdns.org</code></td>
+<tr><td>伺服器位址</td><td><code>vpn.example.com</code></td><td>不可用 IP</td></tr>
+<tr><td>遠端識別碼 / Remote ID</td><td><code>vpn.example.com</code></td>
     <td>必須與伺服器憑證的 SAN 一致</td></tr>
 <tr><td>本機識別碼 / Local ID</td><td><b>你的裝置名</b></td>
     <td>必須與你的憑證 CN <b>完全一致</b>（大小寫、連字號）</td></tr>
 <tr><td>認證方式</td><td>憑證（Certificate）</td><td>不需要帳號密碼</td></tr>
-<tr><td>伺服器憑證 CN</td><td><code>HK3707-ipsec-server</code></td>
-    <td>CA：<code>HK3707-IPsec-CA</code></td></tr>
+<tr><td>伺服器憑證 CN</td><td><code>VPN-ipsec-server</code></td>
+    <td>CA：<code>VPN-IPsec-CA</code></td></tr>
 <tr><td>協議</td><td>IKEv2</td><td>RSA 2048 · AES-GCM</td></tr>
 </table>
 
 <div class="warn">
 <b>最常見的失敗原因</b>
 「本機識別碼」與憑證 CN 不一致。伺服器只接受與憑證主體相符的識別碼。
-如果你拿到 <code>Nick-Xiaomi-13-Pro.p12</code>，識別碼就必須是
-<code>Nick-Xiaomi-13-Pro</code>，不能寫成 <code>nick-xiaomi-13-pro</code>
+如果你拿到 <code>My-Phone.p12</code>，識別碼就必須是
+<code>My-Phone</code>，不能寫成 <code>nick-xiaomi-13-pro</code>
 或 <code>Nick Xiaomi 13 Pro</code>。
 </div>
 
@@ -72,17 +72,17 @@
 <pre>設定 → 一般 → VPN 與裝置管理 → VPN → 加入 VPN 設定
 → 類型：<b>IKEv2</b></pre>
 <ul>
-<li>描述：<code>HK3707</code></li>
-<li>伺服器：<code>nicklam.duckdns.org</code></li>
-<li>遠端識別碼：<code>nicklam.duckdns.org</code></li>
-<li>本機識別碼：<b>你的裝置名</b>（例：<code>Nick-Xiaomi-13-Pro</code>）</li>
+<li>描述：<code>VPN</code></li>
+<li>伺服器：<code>vpn.example.com</code></li>
+<li>遠端識別碼：<code>vpn.example.com</code></li>
+<li>本機識別碼：<b>你的裝置名</b>（例：<code>My-Phone</code>）</li>
 <li>認證 → <b>憑證</b> → 選剛剛安裝的那一張</li>
 <li>「使用者認證」不需要填帳號密碼</li>
 </ul>
 按右上 <b>完成</b>。</li>
 
 <li><b>連線</b>
-在 VPN 列表把 <code>HK3707</code> 的開關打開。</li>
+在 VPN 列表把 <code>VPN</code> 的開關打開。</li>
 
 <li><b>確認已連上</b>
 狀態列出現 <b>VPN</b> 字樣。</li>
@@ -106,7 +106,7 @@
 
 <div class="warn">
 <b>iOS 對憑證很嚴格</b>
-「遠端識別碼」必須與伺服器憑證的 SAN（<code>nicklam.duckdns.org</code>）一致。
+「遠端識別碼」必須與伺服器憑證的 SAN（<code>vpn.example.com</code>）一致。
 若你改了 DDNS 網域，這裡也要跟著改，否則會直接拒絕連線。
 </div>
 

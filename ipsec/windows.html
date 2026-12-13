@@ -11,7 +11,7 @@
 <body>
 <header><div class="hwrap">
   <a class="brand" href="../index.html"><span class="dot"></span>
-    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+    <span>Nick VPN 設定指南 <small>VPN</small></span></a>
   <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html">OpenVPN · Android</a><a href="../openvpn/ios.html">OpenVPN · iOS</a><a href="../openvpn/windows.html">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html">IPsec · iOS</a><a href="../ipsec/windows.html" class="on">IPsec · Windows</a><a href="../wireguard/android.html">WireGuard · Android</a><a href="../wireguard/ios.html">WireGuard · iOS</a><a href="../wireguard/windows.html">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
 </div></header>
 <main>
@@ -28,22 +28,22 @@
 <h2>連線參數（設定時要對上）</h2>
 <table>
 <tr><th>項目</th><th>值</th><th>說明</th></tr>
-<tr><td>伺服器位址</td><td><code>nicklam.duckdns.org</code></td><td>不可用 IP</td></tr>
-<tr><td>遠端識別碼 / Remote ID</td><td><code>nicklam.duckdns.org</code></td>
+<tr><td>伺服器位址</td><td><code>vpn.example.com</code></td><td>不可用 IP</td></tr>
+<tr><td>遠端識別碼 / Remote ID</td><td><code>vpn.example.com</code></td>
     <td>必須與伺服器憑證的 SAN 一致</td></tr>
 <tr><td>本機識別碼 / Local ID</td><td><b>你的裝置名</b></td>
     <td>必須與你的憑證 CN <b>完全一致</b>（大小寫、連字號）</td></tr>
 <tr><td>認證方式</td><td>憑證（Certificate）</td><td>不需要帳號密碼</td></tr>
-<tr><td>伺服器憑證 CN</td><td><code>HK3707-ipsec-server</code></td>
-    <td>CA：<code>HK3707-IPsec-CA</code></td></tr>
+<tr><td>伺服器憑證 CN</td><td><code>VPN-ipsec-server</code></td>
+    <td>CA：<code>VPN-IPsec-CA</code></td></tr>
 <tr><td>協議</td><td>IKEv2</td><td>RSA 2048 · AES-GCM</td></tr>
 </table>
 
 <div class="warn">
 <b>最常見的失敗原因</b>
 「本機識別碼」與憑證 CN 不一致。伺服器只接受與憑證主體相符的識別碼。
-如果你拿到 <code>Nick-Xiaomi-13-Pro.p12</code>，識別碼就必須是
-<code>Nick-Xiaomi-13-Pro</code>，不能寫成 <code>nick-xiaomi-13-pro</code>
+如果你拿到 <code>My-Phone.p12</code>，識別碼就必須是
+<code>My-Phone</code>，不能寫成 <code>nick-xiaomi-13-pro</code>
 或 <code>Nick Xiaomi 13 Pro</code>。
 </div>
 
@@ -65,7 +65,7 @@ Windows 內建 IKEv2 對憑證存放位置非常挑剔。憑證裝錯位置會�
 <li><b>（如有）先安裝 CA 憑證到「受信任的根憑證授權單位」</b>
 開始功能表搜尋 <code>certlm.msc</code> → 開啟（需管理員）。
 左側展開 <b>受信任的根憑證授權單位 → 憑證</b> → 右鍵 → <b>所有工作 → 匯入</b> →
-選 <code>HK3707-IPsec-CA.crt</code> → 完成。</li>
+選 <code>VPN-IPsec-CA.crt</code> → 完成。</li>
 
 <li><b>安裝 .p12 到「個人」存放區</b>
 在同一個 <code>certlm.msc</code> 視窗 → <b>個人 → 憑證</b> → 右鍵 →
@@ -86,23 +86,23 @@ Windows 內建 IKEv2 對憑證存放位置非常挑剔。憑證裝錯位置會�
 <pre>設定 → 網路與網際網路 → VPN → 新增 VPN 連線</pre>
 <ul>
 <li>VPN 提供者：<b>Windows (內建)</b></li>
-<li>連線名稱：<code>HK3707</code></li>
-<li>伺服器名稱或位址：<code>nicklam.duckdns.org</code></li>
+<li>連線名稱：<code>VPN</code></li>
+<li>伺服器名稱或位址：<code>vpn.example.com</code></li>
 <li>VPN 類型：<b>IKEv2</b></li>
 <li>登入資訊類型：<b>憑證</b></li>
 </ul>
 儲存。</li>
 
 <li><b>連線</b>
-在 VPN 列表點 <code>HK3707</code> → <b>連線</b>。</li>
+在 VPN 列表點 <code>VPN</code> → <b>連線</b>。</li>
 
 <li><b>確認已連上</b>
-<code>ipconfig</code> 會多一張介面，IPv4 為 <code>10.30.0.x</code>。</li>
+<code>ipconfig</code> 會多一張介面，IPv4 為 <code>10.x.x.x</code>。</li>
 </ol>
 
 <h2>驗證</h2>
 <pre>ipconfig
-ping 10.30.0.1</pre>
+ping 10.x.x.1</pre>
 <p>能 ping 通閘道即代表隧道已建立。再用瀏覽器查 IP。</p>
 
 <h2>錯誤代碼對照</h2>
@@ -116,7 +116,7 @@ ping 10.30.0.1</pre>
     <td>通常是 NAT 或中間設備干擾；Router 後方常見</td></tr>
 <tr><td><b>691</b></td><td>認證失敗</td>
     <td>憑證 CN 與伺服器期待的不符，或憑證已撤銷</td></tr>
-<tr><td><b>868</b></td><td>找不到名稱</td><td>DNS 未解析 <code>nicklam.duckdns.org</code></td></tr>
+<tr><td><b>868</b></td><td>找不到名稱</td><td>DNS 未解析 <code>vpn.example.com</code></td></tr>
 </table>
 
 <div class="ok">

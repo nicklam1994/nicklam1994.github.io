@@ -11,12 +11,12 @@
 <body>
 <header><div class="hwrap">
   <a class="brand" href="index.html"><span class="dot"></span>
-    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+    <span>Nick VPN 設定指南 <small>VPN</small></span></a>
   <nav class="main"><a href="index.html" class="on">首頁</a><a href="prereq.html">事前準備</a><a href="openvpn/android.html">OpenVPN · Android</a><a href="openvpn/ios.html">OpenVPN · iOS</a><a href="openvpn/windows.html">OpenVPN · Windows</a><a href="ipsec/android.html">IPsec · Android</a><a href="ipsec/ios.html">IPsec · iOS</a><a href="ipsec/windows.html">IPsec · Windows</a><a href="wireguard/android.html">WireGuard · Android</a><a href="wireguard/ios.html">WireGuard · iOS</a><a href="wireguard/windows.html">WireGuard · Windows</a><a href="faq.html">常見問題</a></nav>
 </div></header>
 <main>
 <p class="lead">三種協議、三個平台，共九篇逐步教學。全部使用同一個節點
-<code>nicklam.duckdns.org</code>，只需按你的裝置揀對應那一篇。</p>
+<code>vpn.example.com</code>，只需按你的裝置揀對應那一篇。</p>
 
 <div class="warn">
 <b>先看這個</b>
@@ -24,7 +24,7 @@
 <b>不要用別人的檔案</b>，也不要互相轉發。
 </div>
 
-<h2>我要用哪一種？</h2>
+<div class="note"><b>關於本頁的佔位符</b>這是<b>公開示範版</b>，所有伺服器位址、內網網段、節點名稱已遮蔽。流程、App 名稱、每一步的畫面說明都是真實可用的；實際連線參數請向管理員索取你的私人版本。</div><h2>我要用哪一種？</h2>
 <table>
 <tr><th>協議</th><th>速度</th><th>穿透能力</th><th>適用場景</th></tr>
 <tr><td><b>WireGuard</b></td><td>最快（核心態）</td><td>一般（純 UDP）</td>
@@ -67,14 +67,14 @@
 <h2>節點資訊</h2>
 <table>
 <tr><th>協議</th><th>伺服器</th><th>端口</th><th>虛擬網段</th></tr>
-<tr><td>OpenVPN（UDP）</td><td><code>nicklam.duckdns.org</code></td><td><b>1194</b>/udp</td><td><code>10.20.0.0/24</code></td></tr>
-<tr><td>OpenVPN（TCP 備援）</td><td><code>nicklam.duckdns.org</code></td><td><b>8443</b>/tcp</td><td><code>10.21.0.0/24</code></td></tr>
-<tr><td>IPsec IKEv2</td><td><code>nicklam.duckdns.org</code></td><td><b>500</b>、<b>4500</b>/udp</td><td><code>10.30.0.10 – .250</code></td></tr>
-<tr><td>WireGuard</td><td><code>nicklam.duckdns.org</code></td><td><b>51820</b>/udp</td><td><code>10.10.0.0/24</code></td></tr>
+<tr><td>OpenVPN（UDP）</td><td><code>vpn.example.com</code></td><td><b>1194</b>/udp</td><td><code>10.x.x.0/24</code></td></tr>
+<tr><td>OpenVPN（TCP 備援）</td><td><code>vpn.example.com</code></td><td><b>8443</b>/tcp</td><td><code>10.x.x.0/24</code></td></tr>
+<tr><td>IPsec IKEv2</td><td><code>vpn.example.com</code></td><td><b>500</b>、<b>4500</b>/udp</td><td><code>10.x.x.10 – .250</code></td></tr>
+<tr><td>WireGuard</td><td><code>vpn.example.com</code></td><td><b>51820</b>/udp</td><td><code>10.x.x.0/24</code></td></tr>
 </table>
 
 <p class="note">用 IP 地址連線會失敗 —— 伺服器憑證只認
-<code>nicklam.duckdns.org</code> 這個名稱，而且家用 IP 會變動。請一律用網域名稱。</p>
+<code>vpn.example.com</code> 這個名稱，而且家用 IP 會變動。請一律用網域名稱。</p>
 </main>
 <footer>
   Nick VPN 設定指南 · 私人節點，僅供已授權裝置使用 · 最後更新 2026-12-02

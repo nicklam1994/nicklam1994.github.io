@@ -11,7 +11,7 @@
 <body>
 <header><div class="hwrap">
   <a class="brand" href="../index.html"><span class="dot"></span>
-    <span>Nick VPN 設定指南 <small>HK3707</small></span></a>
+    <span>Nick VPN 設定指南 <small>VPN</small></span></a>
   <nav class="main"><a href="../index.html">首頁</a><a href="../prereq.html">事前準備</a><a href="../openvpn/android.html">OpenVPN · Android</a><a href="../openvpn/ios.html">OpenVPN · iOS</a><a href="../openvpn/windows.html" class="on">OpenVPN · Windows</a><a href="../ipsec/android.html">IPsec · Android</a><a href="../ipsec/ios.html">IPsec · iOS</a><a href="../ipsec/windows.html">IPsec · Windows</a><a href="../wireguard/android.html">WireGuard · Android</a><a href="../wireguard/ios.html">WireGuard · iOS</a><a href="../wireguard/windows.html">WireGuard · Windows</a><a href="../faq.html">常見問題</a></nav>
 </div></header>
 <main>
@@ -30,7 +30,7 @@
 <h2>連線參數（供核對）</h2>
 <table>
 <tr><th>項目</th><th>值</th></tr>
-<tr><td>伺服器</td><td><code>nicklam.duckdns.org</code></td></tr>
+<tr><td>伺服器</td><td><code>vpn.example.com</code></td></tr>
 <tr><td>UDP 首選</td><td><b>1194</b>/udp</td></tr>
 <tr><td>TCP 備援</td><td><b>8443</b>/tcp</td></tr>
 <tr><td>數據加密</td><td>AES-256-GCM</td></tr>
@@ -57,13 +57,13 @@ openvpn.net/community-downloads</a> 下載 <b>Windows 64-bit</b> 安裝檔。
 右下角系統匣出現一個小鎖圖示 → <b>右鍵</b> → 選你的設定名稱 → <b>Connect</b>。</li>
 
 <li><b>確認已連上</b>
-圖示由灰變<b>綠</b>，滑鼠移上去會顯示已指派的虛擬 IP（<code>10.20.0.x</code>）。</li>
+圖示由灰變<b>綠</b>，滑鼠移上去會顯示已指派的虛擬 IP（<code>10.x.x.x</code>）。</li>
 </ol>
 
 <h2>驗證</h2>
 <p>開命令提示字元：</p>
 <pre>ipconfig</pre>
-<p>應該看到一張 <b>TAP-Windows Adapter</b>，IPv4 為 <code>10.20.0.x</code>。
+<p>應該看到一張 <b>TAP-Windows Adapter</b>，IPv4 為 <code>10.x.x.x</code>。
 再用瀏覽器查 IP，應顯示屋企 IP。</p>
 
 <h2>連不上怎麼辦</h2>
@@ -75,13 +75,13 @@ openvpn.net/community-downloads</a> 下載 <b>Windows 64-bit</b> 安裝檔。
 <tr><td>連線卡在 "Assigning IP"</td><td>防火牆／防毒攔了 TAP 網卡，先暫時關掉測試</td></tr>
 <tr><td>一直 timeout</td><td>改 <code>-tcp.ovpn</code>（8443/TCP）</td></tr>
 <tr><td>能連上但 DNS 不解析</td>
-    <td>管理員推送的 DNS 是 <code>192.168.167.3</code>。若公司網絡封了它，會改用本地 DNS</td></tr>
+    <td>管理員推送的 DNS 是 <code>192.168.x.x</code>。若公司網絡封了它，會改用本地 DNS</td></tr>
 </table>
 
 <div class="warn">
 <b>副檔名陷阱</b>
-Windows 預設隱藏已知副檔名，你可能會看到 <code>Nick-Desktop.ovpn</code>
-其實檔名是 <code>Nick-Desktop.ovpn.txt</code>。
+Windows 預設隱藏已知副檔名，你可能會看到 <code>My-PC.ovpn</code>
+其實檔名是 <code>My-PC.ovpn.txt</code>。
 在檔案總管「檢視」勾選<b>副檔名</b>再確認一次。
 </div>
 

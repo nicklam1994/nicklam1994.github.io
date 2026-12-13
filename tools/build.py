@@ -192,25 +192,68 @@ def render_nav(current):
     return "".join(out)
 
 
-def page(path, title, desc, md):
+# ── 遮蔽規則（公開版）────────────────────────────────────────────
+# 順序敏感：長字串必須先換，否則 HK3707 會先被替換成 VPN 令後面的
+# HK3707-ipsec-server 變成 VPN-ipsec-server 之外還會殘留。
+REDACT = [
+    ("nicklam.duckdns.org",     "vpn.example.com"),
+    ("HK3707-ipsec-server",     "VPN-ipsec-server"),
+    ("HK3707-IPsec-CA",         "VPN-IPsec-CA"),
+    ("HK3707",                  "VPN"),
+    ("192.168.167.3",           "192.168.x.x"),
+    ("192.168.167.1",           "192.168.x.1"),
+    ("Nick-Xiaomi-13-Pro",      "My-Phone"),
+    ("Nick-Xiaomi-17-Pro-Max",  "My-Phone"),
+    ("Nick-Desktop",            "My-PC"),
+    # 內部隧道網段 —— 驗證步驟要保留 “10.” 前綴，只遮中間兩段
+    ("10.20.0.0/24",            "10.x.x.0/24"),
+    ("10.21.0.0/24",            "10.x.x.0/24"),
+    ("10.10.0.0/24",            "10.x.x.0/24"),
+    ("10.30.0.10 – 10.30.0.250", "10.x.x.10 – 10.x.x.250"),
+    ("10.20.0.",                "10.x.x."),
+    ("10.21.0.",                "10.x.x."),
+    ("10.30.0.",                "10.x.x."),
+    ("10.10.0.",                "10.x.x."),
+]
+
+
+def redact(s):
+    for a, b in REDACT:
+        s = s.replace(a, b)
+    return s
+
+
+def page(path, title, desc, md, outdir, public=False):
     base = "../" if "/" in path else ""
     body = markdown.markdown(
         md, extensions=["tables", "fenced_code", "sane_lists", "attr_list"]
     )
     # 把 <strong> 用於步驟標題時自動加樣式
     body = re.sub(r'<li>\s*<p><strong>', '<li><p><b>', body)
+    if public:
+        body, title, desc = redact(body), redact(title), redact(desc)
+        if path == "index.html":
+            body = body.replace(
+                '<h2>我要用哪一種？</h2>',
+                '<div class="note"><b>關於本頁的佔位符</b>'
+                '這是<b>公開示範版</b>，所有伺服器位址、內網網段、節點名稱已遮蔽。'
+                '流程、App 名稱、每一步的畫面說明都是真實可用的；'
+                '實際連線參數請向管理員索取你的私人版本。</div>'
+                '<h2>我要用哪一種？</h2>', 1)
     out = TEMPLATE.format(
         title=f"{title} · {SITE['name']}",
         desc=desc,
         base=base,
         sitename=SITE["name"],
-        tag=SITE["tag"],
+        tag=redact(SITE["tag"]) if public else SITE["tag"],
         nav=render_nav(path),
         body=body,
         date="2026-12-02",
     )
-    full = os.path.join(ROOT, path)
-    os.makedirs(os.path.dirname(full), exist_ok=True) if os.path.dirname(full) else None
+    full = os.path.join(outdir, path)
+    d = os.path.dirname(full)
+    if d:
+        os.makedirs(d, exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(out)
     return path
@@ -221,21 +264,27 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from content import PAGES
 
-    os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
-    with open(os.path.join(ROOT, "assets/style.css"), "w", encoding="utf-8") as f:
+    variant = sys.argv[1] if len(sys.argv) > 1 else "public"
+    outdir = ROOT if variant == "public" else os.path.join(
+        os.path.dirname(ROOT), "nicklam1994-private")
+    public = (variant == "public")
+
+    os.makedirs(os.path.join(outdir, "assets"), exist_ok=True)
+    with open(os.path.join(outdir, "assets/style.css"), "w", encoding="utf-8") as f:
         f.write(CSS.strip() + "\n")
 
     written = []
     for path, (title, desc, md) in PAGES.items():
-        page(path, title, desc, md)
+        page(path, title, desc, md, outdir, public=public)
         written.append(path)
 
     # 沒有 Jekyll，避免 GitHub Pages 走 jekyll build
-    open(os.path.join(ROOT, ".nojekyll"), "w").close()
+    if public:
+        open(os.path.join(outdir, ".nojekyll"), "w").close()
 
-    print(f"生成 {len(written)} 頁：")
+    print(f"[{variant}] 生成 {len(written)} 頁 → {outdir}")
     for p in written:
-        size = os.path.getsize(os.path.join(ROOT, p))
+        size = os.path.getsize(os.path.join(outdir, p))
         print(f"  {p:<28} {size:>6} B")
 
 
